@@ -9,7 +9,7 @@ takes a click. It says **Activate Omarchy**, follows the current Omarchy theme
 live, and is drawn in Selawik, Microsoft's metric-compatible stand-in for
 Segoe UI.
 
-![Activate Omarchy](screenshot.png)
+![Activate Omarchy](preview.png)
 
 ## Install
 
