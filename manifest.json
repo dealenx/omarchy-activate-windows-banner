@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.dealenx.activate-omarchy",
+  "name": "Activate Omarchy",
+  "version": "1.0.0",
+  "author": "dealenx",
+  "license": "MIT",
+  "description": "A parody of Windows' \"Activate Windows\" watermark: \"Activate Omarchy\" on the wallpaper's layer, following the theme.",
+  "kinds": [
+    "service"
+  ],
+  "entryPoints": {
+    "service": "Service.qml"
+  }
+}

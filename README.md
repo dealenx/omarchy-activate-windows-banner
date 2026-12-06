@@ -1,43 +1,48 @@
 # Activate Omarchy
 
-A parody of Windows' "Activate Windows" watermark for [Omarchy](https://omarchy.org).
+I've decided to help Windows users transition to Omarchy more comfortably —
+so that everything feels familiar!
 
-It sits in the bottom-right corner of the wallpaper layer — above the
-background, below every window — and follows the current Omarchy theme live.
-Click-through: it never takes focus or a click.
+A parody of Windows' "Activate Windows" watermark: the same faint text in the
+bottom-right corner of the wallpaper, that never covers a window and never
+takes a click. It says **Activate Omarchy**, follows the current Omarchy theme
+live, and is drawn in Selawik, Microsoft's metric-compatible stand-in for
+Segoe UI.
 
 ![Activate Omarchy](screenshot.png)
-
-## Requirements
-
-- `python-gobject`, `gtk4`, `gtk4-layer-shell`, `python-cairo`
-- A Wayland compositor with `wlr-layer-shell` (Hyprland on Omarchy)
 
 ## Install
 
 ```sh
-ln -sf "$PWD/activate-omarchy.py" ~/.local/bin/activate-omarchy
+omarchy plugin add https://github.com/dealenx/omarchy-activate-windows-banner.git --enable
 ```
 
-Then add to `~/.config/hypr/autostart.lua`:
-
-```lua
-o.exec_on_start(os.getenv("HOME") .. "/.local/bin/activate-omarchy")
-```
-
-Or run it by hand:
+Or copy the folder into `~/.config/omarchy/plugins/` yourself and enable it:
 
 ```sh
-~/.local/bin/activate-omarchy
+omarchy plugin enable io.github.dealenx.activate-omarchy
 ```
 
-## Notes
+## Remove
 
-- Text is drawn in [Selawik](https://github.com/microsoft/Selawik), Microsoft's
-  metric-compatible stand-in for Segoe UI. The copies in `fonts/` are
-  registered for this process only (via `FcConfigAppFontAddDir`), so your
-  system font config is untouched.
-- Colours come from `~/.local/state/omarchy/current/theme/colors.toml`:
-  foreground for the ink, background for the halo. A theme switch is picked up
-  without a restart.
-- No window frame, no input region, no exclusive zone.
+```sh
+omarchy plugin remove io.github.dealenx.activate-omarchy
+```
+
+## How it works
+
+A `service` plugin: one click-through layer-shell surface per monitor on the
+`Bottom` layer, so it sits above the wallpaper and below every window, with an
+empty input region. The ink is the theme's `foreground` (at 0.62 opacity on a
+light theme, 0.5 on a dark one) and the halo is the opposite shade, so the
+watermark keeps its shape over a photo wallpaper. A theme switch re-renders it
+without a restart.
+
+- Font: Selawik Light (`fonts/selawkl.ttf`), SIL OFL, bundled since Omarchy
+  does not ship Segoe UI.
+- Text scale follows `[font] base-size`, so `omarchy display text size` moves
+  the watermark with the rest of the desktop.
+
+The [original announcement](https://x.com/dealenxdev/status/2129511727054106791).
+
+Made for the [Omarchy](https://omarchy.org) shell.
