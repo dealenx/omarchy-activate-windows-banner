@@ -23,6 +23,19 @@ Or copy the folder into `~/.config/omarchy/plugins/` yourself and enable it:
 omarchy plugin enable io.github.dealenx.activate-omarchy
 ```
 
+## Usage
+
+Nothing to configure. The watermark appears in the bottom-right corner of every
+screen and follows the desktop: theme switches, `omarchy display text size`, and
+monitor hotplug. It draws on the wallpaper layer with an empty input region, so
+it never covers a window, takes a click or a keyboard focus.
+
+## Dependencies
+
+- Omarchy 4.5+ (the plugin runs inside `omarchy-shell`; it starts no process and
+  opens no network connection)
+- Selawik Light, bundled in `fonts/` under the SIL Open Font License
+
 ## Remove
 
 ```sh
